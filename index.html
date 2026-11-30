@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f6f8f4" />
+  <meta name="description" content="Vilkiukas — изучай литовский в своём темпе: слова, фразы, грамматика и короткие уроки." />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <title>Vilkiukas — литовский с волчонком</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <nav id="nav" aria-label="Основная навигация"></nav>
+    <main class="main-area">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark"><span class="wolf-mark">ᴥ</span></span><b>vilkiukas<span>.</span></b></div>
+        <div class="topbar-spacer"></div>
+        <div class="top-stats"><span>🔥 <b id="top-streak">0</b></span><span>✦ <b id="top-xp">0</b></span></div>
+        <button class="account-button" id="account-open"><span class="account-avatar" id="account-avatar">🐺</span><span class="account-label" id="account-label">Мой профиль</span><span class="account-chevron">⌄</span></button>
+      </header>
+      <div id="app" aria-live="polite"></div>
+    </main>
+  </div>
+  <div id="ov" class="lesson-overlay" aria-hidden="true"></div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <div class="auth-overlay" id="auth-overlay" aria-hidden="true">
+    <section class="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+      <button class="auth-close" id="auth-close" aria-label="Закрыть">×</button>
+      <div class="auth-mascot" aria-hidden="true"><span>🐺</span><i>✦</i></div>
+      <p class="eyebrow">ТВОЙ ПРОГРЕСС — С ТОБОЙ</p>
+      <h2 id="auth-title">Войти в профиль</h2>
+      <p class="auth-lead" id="auth-lead">Сохраняй слова и уроки и продолжай заниматься на любом устройстве.</p>
+      <div class="auth-status" id="auth-status" aria-live="polite"></div>
+      <div class="auth-forms" id="auth-forms">
+        <form id="login-form" class="auth-form">
+          <label>Email<input name="email" type="email" autocomplete="email" placeholder="name@example.com" required /></label>
+          <label>Пароль<input name="password" type="password" autocomplete="current-password" minlength="8" placeholder="Не менее 8 символов" required /></label>
+          <button class="primary-button auth-submit" type="submit">Войти <span>→</span></button>
+          <button class="auth-switch" type="button" data-auth-mode="signup">Ещё нет профиля? Создать</button>
+        </form>
+        <form id="signup-form" class="auth-form" hidden>
+          <label>Как к тебе обращаться?<input name="name" type="text" maxlength="24" autocomplete="nickname" placeholder="Например, Анна" required /></label>
+          <label>Email<input name="email" type="email" autocomplete="email" placeholder="name@example.com" required /></label>
+          <label>Пароль<input name="password" type="password" autocomplete="new-password" minlength="8" placeholder="Не менее 8 символов" required /></label>
+          <button class="primary-button auth-submit" type="submit">Создать профиль <span>→</span></button>
+          <button class="auth-switch" type="button" data-auth-mode="login">Уже есть профиль? Войти</button>
+        </form>
+      </div>
+      <div class="account-connected" id="account-connected" hidden>
+        <div class="connected-badge"><span>✓</span><div><b>Прогресс синхронизируется</b><small id="connected-email"></small></div></div>
+        <button class="outline-button" id="signout-button">Выйти из профиля</button>
+      </div>
+      <p class="auth-footnote" id="auth-footnote">Гостевой прогресс сохраняется в этом браузере. Для синхронизации нужен облачный проект Vilkiukas.</p>
+    </section>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="advanced-course.js"></script>
+  <script src="upper-curriculum.js"></script>
+  <script src="course-data.js"></script>
+  <script src="writing-practice.js"></script>
+  <script src="writing-ui.js"></script>
+  <script src="activity-ui.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+  <script src="account.js"></script>
+  <script>if('serviceWorker' in navigator && location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}))}</script>
+</body>
+</html>

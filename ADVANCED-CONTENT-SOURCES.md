@@ -1,0 +1,7 @@
+# Advanced vocabulary selection notes
+
+The B2/C1 lists contain 3,500 unique entries: 3,271 single-word entries selected from the frequency-ranked JCL lemma list and 229 original multi-word expressions. Entries already present in the A0–B1 dictionary were excluded. B2 has 1,500 entries; C1 has 2,000.
+
+The JCL wordlist is published under CC BY 4.0. Attribution: Dadurkevičius, V. (2020), *Wordlist of Lemmas from the Joint Corpus of Lithuanian*, CLARIN-LT, https://hdl.handle.net/20.500.11821/41. The Lithuanian Ministry of Education’s 2026 vocabulary-expansion guidance, the official Lithuanian B2 lexical supplement, and the public SMP B1–B2 course informed theme selection. Vilnius University B2–C1 learning materials informed topic coverage; their entries, definitions, and exercises were not copied. CEFR labels are editorial estimates because the sources describe open vocabulary sets rather than a single exhaustive B2/C1 list.
+
+English and Russian translations were machine-assisted and normalized for standalone vocabulary study. Selected clear mismatches and lemma-form issues found during the current review were corrected; this is not a line-by-line native-speaker copyedit, and translations are not certified dictionary definitions. The frequency list does not assign CEFR levels; B2/C1 allocation and topic grouping are editorial. Content ships locally in `advanced-course.js`; no translation service is called while learners use the app.
