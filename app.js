@@ -33,11 +33,12 @@ function opts(u,w){return sh([w].concat(sh(u.w.filter(x=>x!==w)).slice(0,3)))}
 function mkg(u,p){const I=u.g.map(x=>{const f=x.split("|");return{t:f[0],a:f[1],o:f[2].split(",").concat(f[1]),ru:f[3],en:f[4],b:f[5]}}),F=(k,a)=>a.map(i=>({k,i})),half=Math.ceil(I.length/2),cut=Math.min(6,I.length);
 if(p===0)return F("fg",I.slice(0,half));if(p===1)return F("fg",I.slice(half));if(p===2)return sh(F("fg",I));if(p===3)return F("tf",I.slice(0,cut));return sh(F("fg",I.slice(0,half)).concat(F("tf",I.slice(half))))}
 function mkr(u,p){const R=u.rd.map(r=>({tx:r.tx,ru:r.ru,en:r.en,gl:Object.fromEntries(r.gl.split(";").map(x=>{const f=x.split("|");return[f[0].toLowerCase(),f]})),q:r.q.map(PG)})),rd=r=>({k:"rd",r}),F=(k,a)=>a.map(i=>({k,i})),A=R[0],B=R[R.length-1];
-if(p===0)return [rd(A)].concat(F("fg",A.q));if(p===1)return [rd(B)].concat(F("fg",B.q));if(p===2)return sh(F("fg",A.q.concat(B.q)));if(p===3)return [rd(A)].concat(F("tf",A.q));return [rd(B)].concat(sh(F("fg",B.q.slice(0,2)).concat(F("tf",B.q.slice(2)))))}
-function mk(ui,p){const u=U[ui];if(u.rd)return mkr(u,p);if(u.g)return mkg(u,p);const A=u.w,h=p===1?A.slice(5):A.slice(0,5),r=sh(A),q=[];
+if(p===0)return [rd(A)].concat(F("fg",A.q));if(p===1)return [rd(B)].concat(F("fg",B.q));if(p===2)return sh(F("fg",A.q.concat(B.q)));if(u.lv==="A1")return p===3?[rd(A)].concat(F("fg",A.q)):[rd(B)].concat(sh(F("fg",B.q)));
+if(p===3)return [rd(A)].concat(F("tf",A.q));return [rd(B)].concat(sh(F("fg",B.q.slice(0,2)).concat(F("tf",B.q.slice(2)))))}
+function mk(ui,p){const u=U[ui];if(u.rd)return mkr(u,p);if(u.g)return mkg(u,p);const A=u.w,half=Math.ceil(A.length/2),h=p===1?A.slice(half):A.slice(0,half),r=sh(A),q=[];
 const P=(k,a)=>a.forEach(w=>q.push({k,w})),M=a=>q.push({k:"mt",ws:a}),B=()=>u.s.forEach(s=>q.push({k:"bd",s}));
 if(p<2){P("mc",h);P("tr",sh(h).slice(0,3));return sh(q).concat([{k:"mt",ws:h}])}
-if(p===2){P("tr",r.slice(0,5));P("mc",r.slice(5));M(r.slice(0,5));M(r.slice(5));P("ty",r.slice(0,2));return q}
+if(p===2){P("tr",r.slice(0,half));P("mc",r.slice(half));M(r.slice(0,half));M(r.slice(half));P("ty",r.slice(0,2));return q}
 if(p===3){P("tr",r.slice(0,3));B();P("ty",r.slice(3,6));return q}
 P("mc",r.slice(0,3));M(r.slice(3,8));P("ty",r.slice(5,9));B();return q}
 const PG=x=>{const f=x.split("|");return{t:f[0],a:f[1],o:f[2].split(",").concat(f[1]),ru:f[3],en:f[4],b:f[5]}};
@@ -56,7 +57,7 @@ else if(s.k==="mt"){if(!s.r){s.r=sh(s.ws.map((x,i)=>i));s.m=[];s.a=null;s.bad=nu
 b=`<h2>${t("q3")}</h2><div class="mt"><div class="col">`+s.ws.map((w,k)=>`<button class="m${s.m.includes(k)?" done":""}${s.a===k?" sel":""}${L.hl&&hk===k?" hl":""}" data-a="ml" data-i="${k}" data-h="${w[0]}">${w[0]}</button>`).join("")+`</div><div class="col">`+s.r.map((k,i)=>`<button class="m${s.m.includes(k)?" done":""}${s.bad===i?" bad":""}${L.hl&&hk===k?" hl":""}" data-a="mr" data-i="${i}">${nat(s.ws[k])}</button>`).join("")+"</div></div>"}
 else if(s.k==="ty"){b=`<h2>${t("q2")}</h2><div class="big">${nat(s.w)}</div><input id="ty" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${L.hl?s.w[0][0]+" _".repeat(s.w[0].length-1):""}" value="${s.v||""}" ${L.fb?"readonly":""}>`;if(!L.fb)ft=`<div class="foot"><button class="btn" data-a="chk">${t("chk")}</button></div>`}
 else{if(!s.W){s.W=sh(s.s[0].split(" ").concat(sh(["ir","yra","labai","ne"]).slice(0,2)));s.A=[]}
-b=`<h2>${t("q4")}</h2><div class="big">${nat(s.s)}</div><div class="ans">`+s.A.map((i,p)=>`<button class="w${L.hl&&bdh(s).a===p?" hl":""}" data-a="an" data-i="${p}" data-h="${s.W[i]}">${s.W[i]}</button>`).join("")+`</div><div class="bank">`+s.W.map((w,i)=>`<button class="w${s.A.includes(i)?" used":""}${L.hl&&bdh(s).b===i?" hl":""}" data-a="bk" data-i="${i}" data-h="${w}">${w}</button>`).join("")+"</div>";
+b=`<h2>${ml(u)==="A1"?(lg()==="en"?"Build the sentence in the lesson’s word order":"Собери фразу в порядке слов из урока"):t("q4")}</h2><div class="big">${nat(s.s)}</div><div class="ans">`+s.A.map((i,p)=>`<button class="w${L.hl&&bdh(s).a===p?" hl":""}" data-a="an" data-i="${p}" data-h="${s.W[i]}">${s.W[i]}</button>`).join("")+`</div><div class="bank">`+s.W.map((w,i)=>`<button class="w${s.A.includes(i)?" used":""}${L.hl&&bdh(s).b===i?" hl":""}" data-a="bk" data-i="${i}" data-h="${w}">${w}</button>`).join("")+"</div>";
 if(!L.fb)ft=`<div class="foot"><button class="btn" data-a="chk" ${s.A.length?"":"disabled"}>${t("chk")}</button></div>`}
 if(L.fb){const ok=L.fb.ok,c=s.k==="mc"?nat(s.w):s.k==="tr"?s.w[0]:s.k==="bd"?s.s[0]:s.k==="ty"?s.w[0]:s.i?s.i.a:"",exp=ok?"":answerExplanation(s,u);
 ft=`<div class="fb ${ok?"good":"bad"}"><b>${ok?t("ok"):t("ans")+" "+(s.k==="mc"?c:hw(c))}</b>${exp}<button class="btn${ok?"":" red"}" data-a="nx">${t("cont")}</button></div>`}
@@ -67,7 +68,7 @@ S.xp+=gain;S.dailyXP=S.dailyXP||{};S.dailyXP[day()]=(S.dailyXP[day()]||0)+gain;O
 S.best=Math.max(S.best||0,S.streak);if(!L.mis&&!L.hu)S.perfect=1;save();L.end={gain,acc,neu:ach().filter(i=>!bf.includes(i))}}
 const ml=u=>u.lv==="A0"?"A1":u.lv;
 const DAILY_GOAL=20,dailyXP=()=>((S.dailyXP||{})[day()]||0);
-const wdone=l=>{let n=0;U.forEach((u,i)=>{if(ml(u)===l&&!u.g&&!u.rd&&(u.w?.length||0)>0)for(let p=0;p<2;p++)if(S.done[i*LP+p])n+=5});return n};
+const wdone=l=>{let n=0;U.forEach((u,i)=>{if(ml(u)===l&&!u.g&&!u.rd&&(u.w?.length||0)>0)for(let p=0;p<2;p++)if(S.done[i*LP+p])n+=p===0?Math.ceil(u.w.length/2):Math.floor(u.w.length/2)});return n};
 const OPEN=true;const opens=l=>OPEN||(()=>{const f=U.findIndex(u=>ml(u)===l);return f>=0&&(f===0||!!S.done[f*LP-1])})();
 const curG=()=>{for(let g=0;g<U.length*LP;g++)if(!S.done[g])return g;return -1};
 function rMods(){const g=curG(),cm=g<0?"C1":ml(U[Math.floor(g/LP)]);

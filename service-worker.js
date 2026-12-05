@@ -1,4 +1,4 @@
-const CACHE = 'vilkiukas-shell-v13';
+const CACHE = 'vilkiukas-shell-v14';
 const FILES = ['./', './index.html', './styles.css', './course-data.js', './writing-practice.js', './writing-ui.js', './activity-ui.js', './advanced-course.js', './upper-curriculum.js', './app.js', './account.js', './manifest.webmanifest', './icon.svg', './apple-touch-icon.png', './icon-192.png', './icon-512.png', './robots.txt'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES)).then(() => self.skipWaiting()));

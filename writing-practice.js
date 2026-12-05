@@ -66,7 +66,7 @@ window.VilkaWriting = {
           ['Vakare ...', 'Вечером ...', 'In the evening ...']
         ],
         model: {
-          lt: 'Darbo dienomis keliuosi septintą valandą. Pusryčiauju namuose, o paskui važiuoju į darbą. Po darbo einu į parduotuvę arba sportuoju. Vakare vakarieniauju ir skaitau knygą. Miegu apie vienuoliktą.',
+          lt: 'Darbo dienomis keliuosi septintą valandą. Pusryčiauju namuose, o paskui važiuoju į darbą. Po darbo einu į parduotuvę arba sportuoju. Vakare vakarieniauju ir skaitau knygą. Einu miegoti apie vienuoliktą.',
           ru: 'В будни я встаю в семь часов. Завтракаю дома, а потом еду на работу. После работы иду в магазин или занимаюсь спортом. Вечером ужинаю и читаю книгу. Ложусь спать около одиннадцати.',
           en: 'On weekdays I get up at seven. I have breakfast at home and then go to work. After work I go to the shop or exercise. In the evening I have dinner and read a book. I go to bed around eleven.'
         }
