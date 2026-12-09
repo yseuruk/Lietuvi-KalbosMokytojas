@@ -33,10 +33,23 @@ function opts(u,w){return sh([w].concat(sh(u.w.filter(x=>x!==w)).slice(0,3)))}
 function mkg(u,p){const I=u.g.map(PG),F=(k,a)=>a.map(i=>({k,i})),half=Math.ceil(I.length/2),cut=Math.min(6,I.length);
 if(p===0)return F("fg",I.slice(0,half));if(p===1)return F("fg",I.slice(half));if(p===2)return sh(F("fg",I));if(p===3)return F("tf",I.slice(0,cut));return sh(F("fg",I.slice(0,half)).concat(F("tf",I.slice(half))))}
 function mkr(u,p){const R=u.rd.map(r=>({tx:r.tx,ru:r.ru,en:r.en,gl:Object.fromEntries(r.gl.split(";").map(x=>{const f=x.split("|");return[f[0].toLowerCase(),f]})),q:r.q.map(PG)})),rd=r=>({k:"rd",r}),F=(k,a)=>a.map(i=>({k,i})),A=R[0],B=R[R.length-1];
-if(p===0)return [rd(A)].concat(F("fg",A.q));if(p===1)return [rd(B)].concat(F("fg",B.q));if(p===2)return sh(F("fg",A.q.concat(B.q)));if(u.lv==="A1"||u.lv==="B2")return p===3?[rd(A)].concat(F("fg",A.q)):[rd(B)].concat(sh(F("fg",B.q)));
+if(p===0)return [rd(A)].concat(F("fg",A.q));if(p===1)return [rd(B)].concat(F("fg",B.q));if(p===2)return sh(F("fg",A.q.concat(B.q)));if(["A1","B2","C1"].includes(u.lv))return p===3?[rd(A)].concat(F("fg",A.q)):[rd(B)].concat(sh(F("fg",B.q)));
 if(p===3)return [rd(A)].concat(F("tf",A.q));return [rd(B)].concat(sh(F("fg",B.q.slice(0,2)).concat(F("tf",B.q.slice(2)))))}
-const b2AmbiguousWords=(()=>{const seen=[new Map(),new Map()],ambiguous=new Set();for(const u of U){if(u.lv!=="B2")continue;for(const word of u.w||[]){for(const [i,map] of seen.entries()){const key=word[i+1].trim().toLowerCase();const other=map.get(key);if(other){ambiguous.add(other);ambiguous.add(word)}else map.set(key,word)}}}return ambiguous})();
-function vocabularyInputKind(w){return b2AmbiguousWords.has(w)?"mc":"ty"}
+const ambiguousAdvancedWords=new Set();
+for(const level of ["B2","C1"]){
+  const translations=[new Map(),new Map()];
+  for(const unit of U){
+    if(unit.lv!==level)continue;
+    for(const word of unit.w||[]){
+      translations.forEach((seen,i)=>{
+        const key=word[i+1].trim().toLowerCase();
+        if(seen.has(key)){ambiguousAdvancedWords.add(seen.get(key));ambiguousAdvancedWords.add(word)}
+        else seen.set(key,word);
+      });
+    }
+  }
+}
+function vocabularyInputKind(w){return ambiguousAdvancedWords.has(w)?"mc":"ty"}
 function mk(ui,p){const u=U[ui];if(u.rd)return mkr(u,p);if(u.g)return mkg(u,p);const A=u.w,half=Math.ceil(A.length/2),h=p===1?A.slice(half):A.slice(0,half),r=sh(A),q=[];
 const P=(k,a)=>a.forEach(w=>q.push({k:k==="ty"?vocabularyInputKind(w):k,w})),M=a=>q.push({k:"mt",ws:a}),B=()=>u.s.forEach(s=>q.push({k:"bd",s}));
 if(p<2){P("mc",h);P("tr",sh(h).slice(0,3));return sh(q).concat([{k:"mt",ws:h}])}
